@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Zigson — Modern Living (SPA)</title>
+  <link rel="stylesheet" href="css/index.css">
+<link rel="stylesheet" href="css/style.css">
+  <style>
+    :root {
+      --bg: #f8f9fb;
+      --card: #ffffff;
+      --muted: #6b6b78;
+      --accent: #0a66ff;
+      --accent-2: #ff6b6b;
+      --shadow: 0 20px 45px rgba(16, 24, 40, 0.08);
+      --radius: 14px;
+      --container: 1200px;
+    }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html, body {
+      height: 100%;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Poppins", sans-serif;
+      background: var(--bg);
+      color: #0b0b0b;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 18px;
+      z-index: 2200;
+      padding: 0 18px;
+    }
+    .header-inner {
+      max-width: var(--container);
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(6px);
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+    }
+    .brand {
+      font-weight: 900;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 1.05rem;
+    }
+    .nav {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+    .nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 10px;
+    }
+    .nav a.active {
+      color: #111;
+    }
+    .nav .cta {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 10px;
+    }
+    .hamburger {
+      display: none;
+      font-size: 1.6rem;
+      background: none;
+      border: 0;
+      cursor: pointer;
+    }
+
+    /* Overlay menu */
+    .overlay-menu {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(6px);
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .45s ease;
+      z-index: 3000;
+    }
+    .overlay-menu.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .overlay-menu a {
+      color: #fff;
+      font-size: 2.2rem;
+      font-weight: 800;
+      text-decoration: none;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: menuItemIn .5s forwards;
+    }
+    .overlay-menu a:nth-child(2) { animation-delay: .06s; }
+    .overlay-menu a:nth-child(3) { animation-delay: .12s; }
+    .overlay-menu a:nth-child(4) { animation-delay: .18s; }
+    .overlay-menu a:nth-child(5) { animation-delay: .24s; }
+    @keyframes menuItemIn {
+      to { opacity: 1; transform: none; }
+    }
+    .close-overlay {
+      position: absolute;
+      top: 28px;
+      right: 28px;
+      font-size: 2.6rem;
+      color: white;
+      cursor: pointer;
+    }
+
+    /* Pages */
+    main {
+      min-height: calc(100vh - 110px);
+      overflow-x: hidden;
+    }
+    .page {
+      display: none;
+      padding-bottom: 80px;
+    }
+    .page.active { display: block; }
+    .page.enter {
+      animation: fadeSlideUp .6s cubic-bezier(.2, .9, .2, 1) forwards;
+    }
+    .page.leave {
+      animation: fadeSlideDown .32s cubic-bezier(.2, .9, .2, 1) forwards;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeSlideDown {
+      from { opacity: 1; transform: translateY(0); }
+      to { opacity: 0; transform: translateY(20px); }
+    }
+
+    /* Hero / Home */
+    .hero {
+      min-height: 70vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('images/your-family-image.jpg') center center / cover no-repeat;
+      z-index: -2;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.4); /* darker overlay for text contrast */
+      z-index: -1;
+    }
+    .hero-content {
+      padding: 0 24px;
+      max-width: 800px;
+    }
+    .kicker {
+      color: var(--accent);
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+    .hero-title {
+      font-size: clamp(40px, 6.4vw, 72px);
+      line-height: 1.03;
+      margin: 0;
+      font-weight: 900;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    }
+    .hero-sub {
+      margin-top: 12px;
+      color: #f0f0f0;
+      max-width: 90%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero-buttons {
+      margin-top: 24px;
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+    }
+    .btn {
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 800;
+      text-decoration: none;
+      display: inline-block;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn.primary {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: #fff;
+    }
+    .btn.primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+    .btn.ghost {
+      border: 1px solid rgba(255,255,255,0.8);
+      color: #fff;
+      background: transparent;
+    }
+    .btn.ghost:hover {
+      background: rgba(255,255,255,0.1);
+    }
+
+    /* Sections, Projects, About, Contact (same as before, with minor tweaking) */
+    .section { padding: 44px 0; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; margin-bottom: 18px; }
+    .projects-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .project-card { background: var(--card); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); position: relative; cursor: pointer; transition: transform .28s; }
+    .project-card:hover { transform: translateY(-6px); }
+    .project-img { width: 100%; height: 220px; object-fit: cover; display: block; transition: transform .6s ease; }
+    .project-card:hover .project-img { transform: scale(1.12); }
+    .project-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,0.46)); opacity: 0; transition: opacity .45s; }
+    .project-card:hover .project-overlay { opacity: 1; }
+    .project-info { position: absolute; left: 16px; bottom: 16px; color: white; opacity: 0; transform: translateY(14px); transition: all .45s; }
+    .project-card:hover .project-info { opacity: 1; transform: translateY(0); }
+    .project-body { padding: 14px; }
+    .tag { display: inline-block; padding: 6px 10px; border-radius: 20px; background: #eef4ff; color: var(--accent); font-weight: 700; margin-bottom: 10px; }
+
+    .two-col { display: grid; grid-template-columns: 1fr 420px; gap: 32px; align-items: start; }
+    .testimonials { background: linear-gradient(180deg, #fff, #fbfbff); padding: 26px; border-radius: 12px; }
+    .test-grid { display: flex; gap: 12px; align-items: center; }
+
+    footer { padding: 36px 0; color: #555; }
+    .footer-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity .9s ease, transform .9s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 1000px) {
+      .projects-grid { grid-template-columns: repeat(2,1fr); }
+      .two-col { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .projects-grid { grid-template-columns: 1fr; }
+      .nav { display: none; }
+      .hamburger { display: inline-flex; }
+      .overlay-menu a { font-size: 1.8rem; }
+      .hero-sub { max-width: 100%; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner" role="banner">
+      <a class="brand" href="#" data-link="home">Zig<span style="color:#111">son</span></a>
+      <nav class="nav" role="navigation" aria-label="Main">
+        <a href="#" data-link="home" class="nav-link">Home</a>
+        <a href="#" data-link="about" class="nav-link">About</a>
+        <a href="#" data-link="projects" class="nav-link">Projects</a>
+        <a href="#" data-link="contact" class="nav-link">Contact</a>
+        <a href="#" class="cta" data-link="contact">Book Now</a>
+      </nav>
+      <button id="hamburger" class="hamburger" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <div class="overlay-menu" id="overlayMenu" aria-hidden="true">
+    <div class="close-overlay" id="closeOverlay" aria-label="Close menu">×</div>
+    <a href="#" data-link="home">Home</a>
+    <a href="#" data-link="about">About</a>
+    <a href="#" data-link="projects">Projects</a>
+    <a href="#" data-link="contact">Contact</a>
+  </div>
+
+  <main id="mainContent" role="main">
+    <!-- HOME PAGE -->
+    <section id="home" class="page active" aria-labelledby="home-heading">
+      <div class="hero reveal">
+        <div class="hero-content">
+          <div class="kicker">Featured Collection</div>
+          <h1 id="home-heading" class="hero-title">Modern living, reimagined for families</h1>
+          <p class="hero-sub">We curate premium homes — professional staging, photography, and targeted campaigns that find the right buyer.</p>
+          <div class="hero-buttons">
+            <a href="#" class="btn primary" data-link="projects">Explore Projects</a>
+            <a href="#" class="btn ghost" data-link="contact">Get Consultation</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS PAGE -->
+    <section id="projects" class="page" aria-labelledby="projects-heading">
+      <div class="container section reveal">
+        <div class="section-head">
+          <div>
+            <h1 id="projects-heading">Featured Projects</h1>
+            <p style="color:var(--muted); margin-top:6px">Premium apartments, villas & plots</p>
+          </div>
+          <div style="align-self:center">
+            <a href="#" class="btn ghost" data-link="contact">Enquire</a>
+          </div>
+        </div>
+
+        <div class="projects-grid reveal" style="margin-top:18px">
+          <!-- Project 1 -->
+          <article class="project-card">
+            <img class="project-img" src="images/image-12-1024x683.jpg" alt="Luxury Penthouse">
+            <div class="project-overlay"></div>
+            <div class="project-info">
+              <h3>Luxury Penthouse</h3>
+              <p>4 Bed • 3 Bath • 4,500 sqft</p>
+            </div>
+            <div class="project-body">
+              <div class="tag">California</div>
+              <h3>Luxury Penthouse with Pool</h3>
+              <div style="color:var(--muted); margin-bottom:10px">4 beds • 3 baths • 4,500 sqft</div>
+              <div style="color:var(--accent); font-weight:900">$2,500,000</div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card">
+            <img class="project-img" src="images/abt11.jpg" alt="Contemporary Estate">
+            <div class="project-overlay"></div>
+            <div class="project-info">
+              <h3>Contemporary Estate</h3>
+              <p>5 Bed • 4 Bath • 6,200 sqft</p>
+            </div>
+            <div class="project-body">
+              <div class="tag">New York</div>
+              <h3>Contemporary Estate</h3>
+              <div style="color:var(--muted); margin-bottom:10px">5 beds • 4 baths • 6,200 sqft</div>
+              <div style="color:var(--accent); font-weight:900">$3,200,000</div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-card">
+            <img class="project-img" src="images/pexels-jessica.jpg" alt="Modern Waterfront">
+            <div class="project-overlay"></div>
+            <div class="project-info">
+              <h3>Waterfront Villa</h3>
+              <p>3 Bed • 2 Bath • 2,200 sqft</p>
+            </div>
+            <div class="project-body">
+              <div class="tag">Florida</div>
+              <h3>Modern Waterfront</h3>
+              <div style="color:var(--muted); margin-bottom:10px">3 beds • 2 baths • 2,200 sqft</div>
+              <div style="color:var(--accent); font-weight:900">$1,450,000</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT PAGE -->
+    <section id="about" class="page" aria-labelledby="about-heading">
+      <div class="container section reveal" style="margin-top:30px">
+        <div class="two-col">
+          <div>
+            <h1 id="about-heading">About Zigson</h1>
+            <p style="color:var(--muted); margin-top:12px; line-height:1.6">
+              Founded with the mission to elevate property experiences, Zigson focuses on premium service, professional staging, and exceptional client care. We combine technology, design and local market knowledge to deliver results.
+            </p>
+            <ul style="margin-top:18px; color:var(--muted); line-height:1.7">
+              <li><strong>Experience:</strong> 15+ years</li>
+              <li><strong>Reach:</strong> Nationwide marketing channels</li>
+              <li><strong>Quality:</strong> Professional staging & photography</li>
+            </ul>
+          </div>
+          <img src="images/pexels-jessica.jpg" alt="Team photo" style="width:100%; border-radius:12px; box-shadow:var(--shadow)" />
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT PAGE -->
+    <section id="contact" class="page" aria-labelledby="contact-heading">
+      <div class="container section reveal" style="margin-top:30px">
+        <div class="section-head">
+          <div>
+            <h1 id="contact-heading">Get in touch</h1>
+            <p style="color:var(--muted); margin-top:6px">Schedule a booking or ask about a listing</p>
+          </div>
+        </div>
+        <div class="two-col" style="margin-top:18px">
+          <form id="leadForm" style="background:var(--card); padding:18px; border-radius:12px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:12px">
+            <input name="name" placeholder="Full name" required style="padding:12px; border-radius:8px; border:1px solid #eee" />
+            <input name="email" placeholder="Email address" required style="padding:12px; border-radius:8px; border:1px solid #eee" />
+            <input name="phone" placeholder="Phone (optional)" style="padding:12px; border-radius:8px; border:1px solid #eee" />
+            <textarea name="message" rows="5" placeholder="Tell us about the property" style="padding:12px; border-radius:8px; border:1px solid #eee"></textarea>
+            <div style="display:flex; gap:10px">
+              <button class="btn primary" type="submit">Send message</button>
+              <button class="btn ghost" type="reset">Reset</button>
+            </div>
+          </form>
+
+          <aside style="background:var(--card); padding:18px; border-radius:12px; box-shadow:var(--shadow)">
+            <h4>Contact Info</h4>
+            <p style="color:var(--muted); margin-top:10px">Email: <a href="mailto:info@zigson.com">info@zigson.com</a></p>
+            <p style="color:var(--muted)">Phone: +1 (555) 123-4567</p>
+            <p style="color:var(--muted)">Address: 123 Real Estate Ave, City</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div><strong>Zigson</strong><p style="color:var(--muted); margin-top:8px">Premium real estate & modern property marketing.</p></div>
+      <div><nav><a href="#" data-link="projects" style="color:var(--muted); text-decoration:none">Listings</a> • <a href="#" data-link="about" style="color:var(--muted); text-decoration:none">About</a></nav></div>
+      <div><p style="color:var(--muted)"><a href="mailto:info@zigson.com">info@zigson.com</a></p></div>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      const overlay = document.getElementById('overlayMenu');
+      const hamburger = document.getElementById('hamburger');
+      const closeOverlay = document.getElementById('closeOverlay');
+      if (hamburger) hamburger.addEventListener('click', () => overlay.classList.add('open'));
+      if (closeOverlay) closeOverlay.addEventListener('click', () => overlay.classList.remove('open'));
+      overlay.querySelectorAll('[data-link]').forEach(a => a.addEventListener('click', () => overlay.classList.remove('open')));
+
+      const pages = Array.from(document.querySelectorAll('.page'));
+      const navLinks = Array.from(document.querySelectorAll('[data-link]'));
+      const main = document.getElementById('mainContent');
+
+      function showPage(targetId) {
+        const current = document.querySelector('.page.active');
+        const next = document.getElementById(targetId);
+        if (!next || current === next) return;
+
+        document.querySelectorAll('.nav a').forEach(a => a.classList.remove('active'));
+        document.querySelectorAll('[data-link]').forEach(a => {
+          if (a.getAttribute('data-link') === targetId) a.classList.add('active');
+        });
+
+        current.classList.add('leave');
+        setTimeout(() => {
+          current.classList.remove('active','leave');
+          next.classList.add('active','enter');
+          setTimeout(() => next.classList.remove('enter'), 700);
+          runRevealObserver();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }, 260);
+      }
+
+      document.querySelectorAll('[data-link]').forEach(el => {
+        el.addEventListener('click', function(e) {
+          e.preventDefault();
+          const id = this.getAttribute('data-link');
+          showPage(id);
+        });
+      });
+
+      function runRevealObserver(){
+        const revealEls = Array.from(document.querySelectorAll('.reveal'));
+        const obs = new IntersectionObserver((entries, o) => {
+          entries.forEach(en => {
+            if (en.isIntersecting) {
+              en.target.classList.add('visible');
+              o.unobserve(en.target);
+            }
+          });
+        }, { threshold: 0.18 });
+        revealEls.forEach(el => {
+          if (!el.classList.contains('visible')) obs.observe(el);
+        });
+      }
+      runRevealObserver();
+
+      document.querySelectorAll('a[href]').forEach(a => {
+        const href = a.getAttribute('href') || '';
+        if (href.startsWith('mailto:') || href.startsWith('#') || a.hasAttribute('data-link')) return;
+        a.addEventListener('click', (e) => {
+          e.preventDefault();
+          const url = a.href;
+          document.querySelectorAll('.page.active').forEach(p => p.classList.add('leave'));
+          setTimeout(() => window.location.href = url, 320);
+        });
+      });
+
+      document.querySelectorAll('.project-card').forEach(card => {
+        card.addEventListener('click', () => {
+          showPage('projects');
+          setTimeout(() => showPage('contact'), 400);
+        });
+      });
+
+      const leadForm = document.getElementById('leadForm');
+      if (leadForm) {
+        leadForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          alert('Thanks — we received your message. We will contact you shortly.');
+          leadForm.reset();
+          showPage('home');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
+
+<!-- Animation code -->
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zigson Spa - Full Website</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    /* NAVIGATION */
+    header {
+      background: #111;
+      padding: 0;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      padding: 20px 0;
+    }
+
+    .nav-link {
+      color: #fff;
+      text-decoration: none;
+      font-size: 20px;
+      padding: 8px 18px;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+
+    .nav-link:hover {
+      background: #444;
+    }
+
+    .nav-link.active {
+      background: #f7b733;
+      color: #111;
+    }
+
+    /* HERO */
+    .hero {
+      height: 500px;
+      background: url('images/hero-1.jpg') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero button {
+      padding: 15px 35px;
+      font-size: 20px;
+      border: none;
+      background: #f7b733;
+      color: #111;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .hero button:hover {
+      background: #ffcc66;
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 70px;
+      text-align: center;
+    }
+
+    /* PROJECT IMAGES */
+    .projects img {
+      width: 300px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin: 15px;
+    }
+
+    /* VIDEO MODAL */
+    .video-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      animation: fadeIn 0.4s ease forwards;
+      z-index: 999;
+    }
+
+    .video-content {
+      width: 80%;
+      max-width: 900px;
+      background: #000;
+      border-radius: 15px;
+      overflow: hidden;
+      transform: translateY(40px);
+      animation: slideUp 0.6s ease forwards;
+      position: relative;
+    }
+
+    video {
+      width: 100%;
+      display: block;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 40px;
+      color: white;
+      cursor: pointer;
+      z-index: 1000;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    </style>
+
+<script>
+  const modal = document.getElementById('videoModal');
+  const openBtns = document.querySelectorAll('.open-video');
+  const closeBtn = document.getElementById('closeVideo');
+  const video = document.getElementById('spaVideo');
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  // OPEN VIDEO
+  openBtns.forEach(btn => {
+    btn.onclick = () => {
+      modal.style.display = 'flex';
+      video.play();
+    };
+  });
+
+  // CLOSE VIDEO
+  closeBtn.onclick = () => {
+    modal.style.display = 'none';
+    video.pause();
+    video.currentTime = 0;
+  };
+
+  window.onclick = e => {
+    if (e.target === modal) {
+      modal.style.display = 'none';
+      video.pause();
+      video.currentTime = 0;
+    }
+  };
+
+  // CHANGE NAV COLOR WHEN CLICKED
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.forEach(l => l.classList.remove('active'));
+      link.classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>

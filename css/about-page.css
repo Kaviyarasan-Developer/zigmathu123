@@ -1,0 +1,33 @@
+/* About page styles */
+*{box-sizing:border-box}
+:root{
+  --accent:#d63031;
+  --muted:#666;
+  --bg:#fff;
+  --shadow:0 12px 30px rgba(2,6,23,0.06);
+}
+html,body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,'Poppins',sans-serif;background:var(--bg);color:#111}
+.container{max-width:1200px;margin:0 auto;padding:28px}
+
+.site-header{position:sticky;top:0;background:#fff;z-index:1000;box-shadow:0 1px 8px rgba(0,0,0,0.04)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding:12px}
+.brand{font-weight:900;color:var(--accent);text-decoration:none}
+.nav{display:flex;gap:16px}
+.hamburger{display:none}
+
+.hero.small-hero{padding:48px 0;color:#fff;background-size:cover;background-position:center}
+.hero.small-hero h1{font-size:2.2rem}
+.about{padding:40px 0}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.about-media img{width:100%;border-radius:12px;box-shadow:var(--shadow)}
+.about-content h2{font-size:1.8rem;margin-bottom:10px}
+.about-list{margin-top:18px;list-style:none;padding-left:0}
+.about-list li{margin-bottom:10px;color:var(--muted)}
+.btn{display:inline-block;padding:10px 14px;border-radius:8px;background:linear-gradient(90deg,var(--accent),#ff6b6b);color:#fff;text-decoration:none}
+
+/* responsive */
+@media (max-width:900px){
+  .about-grid{grid-template-columns:1fr}
+  .nav{display:none}
+  .hamburger{display:block}
+}
